@@ -18,6 +18,10 @@ interface Endpoints {
   Report: {
     RechargeReport: string;
   };
+  Emida: {
+    plans: string;
+    recharge: string;
+  };
 }
 
 // Define environment-specific config
@@ -34,13 +38,19 @@ const endpoints: Endpoints = {
   },
   Admin: {
     DashboardData: "/Admin/GetDashboardData",
-  },
+  },  
   Status:{
     SinglePagesAccess:"/GetUsersPageAccess"
   },
   Report: {
     RechargeReport: "/Reports/RechargeReport",
   },
+  
+  Emida:{
+    plans:"/Emida/GetPlans",
+    recharge: "/Emida/Recharge",
+  },
+
 };
 
 // Pick environment from Vite

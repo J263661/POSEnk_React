@@ -1,5 +1,5 @@
 import config from "../../config";
-import type { ApiResponse ,Auth,Dashboard,Report } from "../../entities/apis/mainapi";
+import type { ApiResponse ,Auth,Dashboard,Emida,Report } from "../../entities/apis/mainapi";
 
 export class mainApiInstanceService {
   private baseUrl: string;
@@ -44,6 +44,29 @@ export class mainApiInstanceService {
     return response.json() as Promise<T>;
   }
 
+   public get<T>(endpoint: string): Promise<T> {
+    return this.request<T>(endpoint, { method: "GET" });
+  }
+
+  public post<T>(endpoint: string, body: unknown): Promise<T> {
+    return this.request<T>(endpoint, {
+      method: "POST",
+      body: JSON.stringify(body),
+    });
+  }
+
+  public put<T>(endpoint: string, body: unknown): Promise<T> {
+    return this.request<T>(endpoint, {
+      method: "PUT",
+      body: JSON.stringify(body),
+    });
+  }
+
+  public delete<T>(endpoint: string): Promise<T> {
+    return this.request<T>(endpoint, { method: "DELETE" });
+  }
+
+
   // AUTH
   public auth = {
     login: (body: Auth.LoginRequest) =>
@@ -62,11 +85,20 @@ export class mainApiInstanceService {
       this.request<Dashboard.DashboardDataResponse>(`${config.endpoints.Admin.DashboardData}/${RouteParams.SelectedDistributorId}/${RouteParams.PeriodType}`),
   };
 
-  // Dashboard
+  // report
   public Report = {
     getrechargereport: () =>
       this.request<Report.ReportReportResponse>(config.endpoints.Report.RechargeReport),
   };
+
+  //emida recharge
+public emRecharge = {
+  getplan: (body: Emida.PlansRequest) =>
+    this.request<Emida.PlanResponse>(config.endpoints.Emida.plans, { method: "POST", body: JSON.stringify(body) }),
+  
+  recharge: (body: Emida.RechargeRequest) =>
+    this.request<Emida.RechargeResponse>(config.endpoints.Emida.recharge, { method: "POST", body: JSON.stringify(body) }),
+};
 }
 
 // ✅ Singleton instance

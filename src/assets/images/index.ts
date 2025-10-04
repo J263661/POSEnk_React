@@ -24,6 +24,8 @@ import TracfoneLogo from "./epay-logo/tracfone.png";
 import Net10Logo from "./epay-logo/net10.png";
 import GoSmartLogo from "./epay-logo/go-smart.png";
 import RivertelLogo from "./epay-logo/rivertel.png";
+import lyca from "./epay-logo/lyca-mobile.png";
+import wifly from "./epay-logo/wifly-logo.png";
 
 export const Images = {
   banners: { boom, linkup, multipal },
@@ -49,5 +51,7 @@ export const Images = {
     tracfone: TracfoneLogo,
     net10: Net10Logo,
     gosmart: GoSmartLogo,
-    rivertel: RivertelLogo, },
+    rivertel: RivertelLogo,
+    lyca: lyca,
+    wifly: wifly },
 };

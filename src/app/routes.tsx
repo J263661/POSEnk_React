@@ -17,8 +17,8 @@ export default function AppRoutes() {
               <Route  element={<Layout />}>
                 <Route path="dashboard" element={<DashboardPage />} />
                  <Route path="ActivationLedgerReport" element={<ActivationLedgerReport />} />
-                  <Route path="EmRecharge" element={<EmRecharge />} />
-                 <Route path="EpayRecharge" element={<EpayRecharge />} />
+                  <Route path="EmRecharge/:networkId" element={<EmRecharge />} />
+                 <Route path="EpayRecharge/:networkId" element={<EpayRecharge />} />
 
                </Route>
             </Route>

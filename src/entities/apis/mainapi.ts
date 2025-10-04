@@ -38,3 +38,31 @@ export namespace Report {
   export type ReportReportResponse = ApiResponse<any>;
 }
 
+// Namespace for Emida
+export namespace Emida {
+  export interface PlansRequest{
+    networkid :number
+  }
+   // One plan
+  export type plans ={
+    id: number;
+    name: string;
+    price: number;
+  }
+    // Response for plans
+  export type PlanResponse =ApiResponse<plans[]>;
+
+    // Request for recharge
+    export interface RechargeRequest {
+     mobileNumber: string;
+      planId: number;
+      networkId?: number;
+    }
+     // Response for recharge
+
+     export type RechargeResponse = ApiResponse<{
+      transactionId: string;
+      amount: number;
+     }>;
+}
+

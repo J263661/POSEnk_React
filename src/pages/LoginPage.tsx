@@ -24,6 +24,7 @@ export default function LoginPage() {
       showToast("Password is required", "error");
       return false;
     }
+    
     return true;
   };
 
